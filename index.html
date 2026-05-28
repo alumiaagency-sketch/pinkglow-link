@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F4A7B9">
+  <title>Pink Glow</title>
+  <meta name="description" content="Bijuteria feminina criada para mulheres que vivem com intensidade.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: 'Jost', Helvetica, Arial, sans-serif;
+      color: #2C2C2C;
+      min-height: 100vh;
+      background-color: #FDF0F3;
+
+      /* Fundo: troca este URL pela tua imagem de fundo */
+      background-image:
+        linear-gradient(
+          to bottom,
+          rgba(253, 240, 243, 0.82) 0%,
+          rgba(244, 167, 185, 0.55) 50%,
+          rgba(232, 137, 154, 0.70) 100%
+        );
+      background-attachment: fixed;
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* ─── Layout principal ─── */
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 52px 24px 40px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    /* ─── Logo / avatar ─── */
+    .avatar {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid rgba(255,255,255,0.9);
+      box-shadow: 0 8px 32px rgba(232, 137, 154, 0.40);
+      margin-bottom: 20px;
+      background: #F4A7B9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    /* Para usar uma imagem real, substitui o <div class="avatar"> por:
+       <img src="logo.png" class="avatar" alt="Pink Glow"> */
+    .avatar-initials {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 300;
+      color: #fff;
+      letter-spacing: 0.06em;
+      user-select: none;
+    }
+
+    /* ─── Nome e tagline ─── */
+    .brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-align: center;
+      color: #2C2C2C;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .tagline {
+      font-size: 1.1rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #E8899A;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    /* ─── Botões de link ─── */
+    .links {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-bottom: 32px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-family: 'Jost', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: #fff;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:hover, .btn:focus {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+      outline: none;
+    }
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn--instagram {
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    }
+    .btn--facebook {
+      background: #1877F2;
+    }
+    .btn--store {
+      background: linear-gradient(135deg, #F4A7B9 0%, #E8899A 100%);
+    }
+
+    /* ─── Sobre nós ─── */
+    .about {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.60);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.70);
+      border-radius: 20px;
+      padding: 24px 22px;
+      text-align: center;
+      margin-bottom: 40px;
+      box-shadow: 0 4px 24px rgba(232, 137, 154, 0.12);
+    }
+    .about-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: #E8899A;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .about-text {
+      font-size: 1.4rem;
+      line-height: 1.75;
+      color: #555;
+      font-weight: 300;
+    }
+
+    /* ─── Footer ─── */
+    .footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .footer-label {
+      font-size: 1rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(44,44,44,0.35);
+    }
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(232, 137, 154, 0.7);
+    }
+
+    @media (max-width: 380px) {
+      .brand-name { font-size: 2.4rem; }
+      .btn { font-size: 1.3rem; padding: 14px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="card">
+
+      <!-- Logo: substitui pelo teu ficheiro de imagem se quiseres -->
+      <div class="avatar">
+        <span class="avatar-initials">PG</span>
+      </div>
+
+      <h1 class="brand-name">Pink Glow</h1>
+      <p class="tagline">Bijuteria Feminina</p>
+
+      <div class="links">
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/pink.gllow?igsh=MXQ4M3ltNmt5anZmeg==" class="btn btn--instagram" target="_blank" rel="noopener noreferrer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          Instagram
+        </a>
+
+        <!-- Facebook -->
+        <a href="https://www.facebook.com/share/1NLv3DEHQ1/?mibextid=wwXIfr" class="btn btn--facebook" target="_blank" rel="noopener noreferrer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+          </svg>
+          Facebook
+        </a>
+
+        <!-- Loja -->
+        <a href="https://yourpinkglow.com/" class="btn btn--store" target="_blank" rel="noopener noreferrer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+            <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96C5 16.1 6.9 18 9 18h12v-2H9.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63H19c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+          </svg>
+          Visitar Loja
+        </a>
+      </div>
+
+      <!-- Sobre nós: edita o texto aqui em baixo -->
+      <div class="about">
+        <h2 class="about-title">Sobre nós</h2>
+        <p class="about-text">
+          Bijuteria feminina criada para mulheres que vivem com intensidade.
+          Peças únicas, feitas com amor e atenção ao detalhe.
+        </p>
+      </div>
+
+      <footer class="footer">
+        <span class="footer-label">Produzido por</span>
+        <span class="footer-brand">Alumia</span>
+      </footer>
+
+    </div>
+  </div>
+</body>
+</html>
